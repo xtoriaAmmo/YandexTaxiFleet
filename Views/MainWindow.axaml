@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TaxiFleet.ViewModels"
+        x:Class="TaxiFleet.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Таксопарк — Водители"
+        Width="1000" Height="650"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel Margin="12">
+        
+        <TextBox DockPanel.Dock="Top"
+                 PlaceholderText="Поиск по ФИО, телефону или ID..."
+                 Text="{Binding SearchText, Mode=TwoWay}"
+                 Margin="0,0,0,8"/>
+
+        
+        <Button DockPanel.Dock="Top"
+                Content="＋ Добавить водителя"
+                IsVisible="{Binding CanCreate}"
+                Command="{Binding CreateCommand}"
+                HorizontalAlignment="Left"
+                Margin="0,0,0,8"/>
+
+        
+        <DataGrid ItemsSource="{Binding Drivers}"
+                  SelectedItem="{Binding SelectedDriver, Mode=TwoWay}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  DoubleTapped="OnRowDoubleTapped">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="150"/>
+                <DataGridTextColumn Header="Город" Binding="{Binding City}" Width="150"/>
+                <DataGridTextColumn Header="Занятость" Binding="{Binding EmploymentType}" Width="220"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

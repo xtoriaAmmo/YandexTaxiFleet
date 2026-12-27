@@ -1,0 +1,124 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TaxiFleet.ViewModels"
+        x:Class="TaxiFleet.Views.DriverDetailsWindow"
+        x:DataType="vm:DriverDetailsViewModel"
+        Title="Детали водителя"
+        Width="520" Height="560"
+        WindowStartupLocation="CenterOwner">
+
+    <ScrollViewer Padding="16">
+        <StackPanel Spacing="12">
+
+            
+            <StackPanel Spacing="4">
+                <TextBlock Text="ID водителя (не редактируется)" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding Id}" IsReadOnly="True"/>
+            </StackPanel>
+
+            
+            <StackPanel Spacing="4">
+                <TextBlock Text="ФИО" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding FullName, Mode=TwoWay}"
+                         IsReadOnly="{Binding !IsEditing}"/>
+            </StackPanel>
+
+            
+            <StackPanel Spacing="4">
+                <TextBlock Text="Телефон" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding Phone, Mode=TwoWay}"
+                         IsReadOnly="{Binding !IsEditing}"
+                         PlaceholderText="+7XXXXXXXXXX"/>
+            </StackPanel>
+
+            
+            <StackPanel Spacing="4">
+                <TextBlock Text="Город" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding City, Mode=TwoWay}"
+                         IsReadOnly="{Binding !IsEditing}"/>
+            </StackPanel>
+
+            
+            <StackPanel Spacing="4">
+                <TextBlock Text="Вид занятости" FontWeight="SemiBold"/>
+                <ComboBox ItemsSource="{Binding EmploymentTypes}"
+                          SelectedItem="{Binding EmploymentType, Mode=TwoWay}"
+                          IsEnabled="{Binding CanChangeEmploymentType}"
+                          HorizontalAlignment="Stretch"/>
+            </StackPanel>
+
+            
+            <Border BorderBrush="#444" BorderThickness="1" CornerRadius="6" Padding="10">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Проверки документов" FontWeight="SemiBold"/>
+
+                    
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Фото паспорта:" Width="190"/>
+                        <TextBlock Text="Пройдено" Foreground="Green"
+                                   IsVisible="{Binding PassportPhotoCheck}"/>
+                        <TextBlock Text="Не пройдено" Foreground="Red"
+                                   IsVisible="{Binding !PassportPhotoCheck}"/>
+                        <CheckBox Content="Отметить"
+                                  IsChecked="{Binding PassportPhotoCheck, Mode=TwoWay}"
+                                  IsVisible="{Binding CanEditChecks}"/>
+                    </StackPanel>
+
+                    
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="СНИЛС:" Width="190"/>
+                        <TextBlock Text="Пройдено" Foreground="Green"
+                                   IsVisible="{Binding SnilsCheck}"/>
+                        <TextBlock Text="Не пройдено" Foreground="Red"
+                                   IsVisible="{Binding !SnilsCheck}"/>
+                        <CheckBox Content="Отметить"
+                                  IsChecked="{Binding SnilsCheck, Mode=TwoWay}"
+                                  IsVisible="{Binding CanEditChecks}"/>
+                    </StackPanel>
+
+                    
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Фото водительского удостоверения:" Width="190"/>
+                        <TextBlock Text="Пройдено" Foreground="Green"
+                                   IsVisible="{Binding DriverLicensePhotoCheck}"/>
+                        <TextBlock Text="Не пройдено" Foreground="Red"
+                                   IsVisible="{Binding !DriverLicensePhotoCheck}"/>
+                        <CheckBox Content="Отметить"
+                                  IsChecked="{Binding DriverLicensePhotoCheck, Mode=TwoWay}"
+                                  IsVisible="{Binding CanEditChecks}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            
+            <TextBlock Text="{Binding ErrorMessage}"
+           Foreground="Red"
+           TextWrapping="Wrap"
+           IsVisible="{Binding HasError}"/>
+           
+            
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+
+                
+                <Button Content="Сохранить"
+                        Command="{Binding SaveCommand}"
+                        IsVisible="{Binding IsEditing}"/>
+
+                
+                <Button Content="Редактировать"
+                        Command="{Binding StartEditCommand}"
+                        IsVisible="{Binding CanEditOrDelete}"/>
+
+                
+                <Button Content="Удалить"
+                        Command="{Binding DeleteCommand}"
+                        IsVisible="{Binding CanEditOrDelete}"/>
+
+                
+                <Button Content="Закрыть"
+                        Command="{Binding CloseCommand}"/>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>
